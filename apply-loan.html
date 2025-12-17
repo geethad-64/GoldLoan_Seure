@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoldSecure - Apply Loan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold-primary: #FFD700;
+            --gold-dark: #D4AF37;
+            --gold-light: #FFF8DC;
+            --gold-accent: #B8860B;
+        }
+        
+        .gold-form-card {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            border: 2px solid var(--gold-accent);
+            border-radius: 15px;
+            color: white;
+        }
+        
+        .form-label {
+            color: var(--gold-primary);
+            font-weight: bold;
+        }
+        
+        .form-control, .form-select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--gold-accent);
+            color: white;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.25);
+            color: white;
+        }
+        
+        .calculator-box {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px dashed var(--gold-primary);
+            border-radius: 10px;
+        }
+        
+        .gold-btn-submit {
+            background: linear-gradient(45deg, var(--gold-dark), var(--gold-primary));
+            border: none;
+            color: #000;
+            font-weight: bold;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body style="background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%); min-height: 100vh; color: white;">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="text-center mb-5">
+                    <a href="user-dashboard.html" class="btn gold-bg mb-3">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                    </a>
+                    <h1 class="gold-text"><i class="fas fa-hand-holding-usd me-3"></i>Apply for Gold Loan</h1>
+                    <p class="lead">Fill in your gold details to get instant loan approval</p>
+                </div>
+
+                <div class="gold-form-card p-4 p-md-5">
+                    <form id="loanApplicationForm">
+                        <div class="row">
+                            <!-- Personal Information -->
+                            <div class="col-md-6 mb-4">
+                                <h4 class="gold-text border-bottom pb-2">
+                                    <i class="fas fa-user-circle me-2"></i>Personal Information
+                                </h4>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" required 
+                                           placeholder="Enter your full name">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Contact Number *</label>
+                                    <input type="tel" class="form-control" required 
+                                           placeholder="Enter 10-digit mobile number">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" 
+                                           placeholder="Enter email address">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Aadhaar Number *</label>
+                                    <input type="text" class="form-control" required 
+                                           placeholder="Enter 12-digit Aadhaar">
+                                </div>
+                            </div>
+
+                            <!-- Gold Details -->
+                            <div class="col-md-6 mb-4">
+                                <h4 class="gold-text border-bottom pb-2">
+                                    <i class="fas fa-gem me-2"></i>Gold Details
+                                </h4>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Type of Gold *</label>
+                                    <select class="form-select" required>
+                                        <option value="">Select gold type</option>
+                                        <option value="ornaments">Ornaments (22K)</option>
+                                        <option value="coins">Gold Coins (24K)</option>
+                                        <option value="bars">Gold Bars (24K)</option>
+                                        <option value="jewellery">Jewellery (18K-22K)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Gold Weight (grams) *</label>
+                                    <input type="number" class="form-control" id="goldWeight" 
+                                           required min="1" step="0.1" placeholder="e.g., 50.5">
+                                    <small class="text-light">Minimum: 10 grams</small>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Carat/Purity *</label>
+                                    <select class="form-select" id="goldPurity" required>
+                                        <option value="24">24K (99.9% Pure)</option>
+                                        <option value="22">22K (91.6% Pure)</option>
+                                        <option value="18">18K (75% Pure)</option>
+                                        <option value="14">14K (58.3% Pure)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Number of Items</label>
+                                    <input type="number" class="form-control" min="1" value="1">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loan Details -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h4 class="gold-text border-bottom pb-2">
+                                    <i class="fas fa-file-invoice-dollar me-2"></i>Loan Details
+                                </h4>
+                                
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Loan Tenure (Months) *</label>
+                                        <select class="form-select" id="loanTenure" required>
+                                            <option value="3">3 Months</option>
+                                            <option value="6">6 Months</option>
+                                            <option value="12" selected>12 Months</option>
+                                            <option value="18">18 Months</option>
+                                            <option value="24">24 Months</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Loan Purpose</label>
+                                        <select class="form-select">
+                                            <option value="">Select purpose</option>
+                                            <option value="business">Business Needs</option>
+                                            <option value="medical">Medical Emergency</option>
+                                            <option value="education">Education</option>
+                                            <option value="wedding">Wedding</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Preferred Branch *</label>
+                                        <select class="form-select" required>
+                                            <option value="">Select branch</option>
+                                            <option value="main">Main Branch - City Center</option>
+                                            <option value="north">North Branch</option>
+                                            <option value="south">South Branch</option>
+                                            <option value="east">East Branch</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loan Calculator -->
+                        <div class="calculator-box p-4 mb-4">
+                            <h5 class="gold-text mb-3">
+                                <i class="fas fa-calculator me-2"></i>Loan Calculator
+                            </h5>
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <label>Current Gold Rate (₹/gm)</label>
+                                    <input type="number" class="form-control" id="goldRate" 
+                                           value="5500" readonly>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label>Approx. Loan Amount</label>
+                                    <input type="text" class="form-control" id="loanAmount" 
+                                           value="₹0" readonly style="font-weight: bold;">
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label>Interest Rate (p.a.)</label>
+                                    <input type="text" class="form-control" id="interestRate" 
+                                           value="12%" readonly>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label>Monthly EMI</label>
+                                    <input type="text" class="form-control" id="monthlyEMI" 
+                                           value="₹0" readonly style="font-weight: bold;">
+                                </div>
+                            </div>
+                            <button type="button" class="btn gold-btn-submit" onclick="calculateLoan()">
+                                <i class="fas fa-calculator me-2"></i>Calculate Loan
+                            </button>
+                        </div>
+
+                        <!-- Terms and Conditions -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="terms" required>
+                                <label class="form-check-label" for="terms">
+                                    I hereby declare that all information provided is true and correct. 
+                                    I agree to the <a href="#" class="gold-text">terms and conditions</a> 
+                                    of the gold loan agreement.
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-center">
+                            <button type="submit" class="btn gold-btn-submit btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>Submit Application
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function calculateLoan() {
+            const weight = parseFloat(document.getElementById('goldWeight').value) || 0;
+            const purity = parseInt(document.getElementById('goldPurity').value);
+            const rate = 5500; // Current gold rate
+            const tenure = parseInt(document.getElementById('loanTenure').value);
+            
+            if (weight > 0) {
+                // Calculate pure gold weight
+                const pureWeight = weight * (purity / 24);
+                
+                // Calculate max loan amount (75% of gold value)
+                const goldValue = pureWeight * rate;
+                const loanAmount = Math.floor(goldValue * 0.75);
+                
+                // Calculate EMI (simple interest calculation)
+                const interestRate = 0.12; // 12% per annum
+                const monthlyInterest = interestRate / 12;
+                const totalInterest = loanAmount * monthlyInterest * tenure;
+                const totalPayable = loanAmount + totalInterest;
+                const monthlyEMI = Math.floor(totalPayable / tenure);
+                
+                // Update display
+                document.getElementById('loanAmount').value = '₹' + loanAmount.toLocaleString('en-IN');
+                document.getElementById('monthlyEMI').value = '₹' + monthlyEMI.toLocaleString('en-IN');
+            }
+        }
+
+        // Auto-calculate when inputs change
+        document.getElementById('goldWeight').addEventListener('input', calculateLoan);
+        document.getElementById('goldPurity').addEventListener('change', calculateLoan);
+        document.getElementById('loanTenure').addEventListener('change', calculateLoan);
+
+        // Form submission
+        document.getElementById('loanApplicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Loan application submitted successfully! You will be redirected to dashboard.');
+            window.location.href = 'user-dashboard.html';
+            
+            // In real application, you would:
+            // 1. Collect form data
+            // 2. Send to backend API
+            // 3. Handle response
+            // 4. Redirect or show confirmation
+        });
+    </script>
+</body>
+</html>
